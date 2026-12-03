@@ -53,6 +53,7 @@ docker compose exec debias python -c "import torch; print(torch.cuda.is_availabl
 |---|-------------------------------|---|
 | `LLM_ENDPOINT` | (required for `useLLM: true`) | Base URL of the LLM server, without `/v1` |
 | `LLM_MODEL` | empty                         | Model name to request; empty uses the model the server serves |
+| `LLM_API_KEY` | empty                         | API key, sent as `Authorization: Bearer <key>`; empty sends no key |
 | `DEBIAS_GPU` | `0`                           | GPU index, as in `nvidia-smi` |
 | `DEBIAS_HOST_ADDR` | `0.0.0.0`                     | Host address the API is published on |
 | `DEBIAS_HOST_PORT` | `8000`                        | Host port the API is published on |

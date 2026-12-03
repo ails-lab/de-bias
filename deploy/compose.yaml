@@ -11,6 +11,7 @@ services:
     environment:
       LLM_ENDPOINT: ${LLM_ENDPOINT:?set LLM_ENDPOINT in deploy/.env}
       LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
     ports:
       - "${DEBIAS_HOST_ADDR:-127.0.0.1}:${DEBIAS_HOST_PORT:-8000}:8000"
     extra_hosts:
