@@ -6,12 +6,14 @@ import requests
 from src.utils.llm_settings import LLM_ENDPOINT, LLM_MODEL, BASE_PAYLOAD, BASE_HEADERS
 
 
-def prompt_llm(messages: list[dict], choices: list[str] = None) -> str:
+def prompt_llm(messages: list[dict], choices: list[str] = None, model: str | None = None) -> str:
+    """model overrides LLM_MODEL; with neither set, the request names no model."""
     print(messages)
     payload = copy(BASE_PAYLOAD)
     payload['messages'] = messages
-    if LLM_MODEL:
-        payload['model'] = LLM_MODEL
+    model = model or LLM_MODEL
+    if model:
+        payload['model'] = model
     if choices is not None:
         payload['structured_outputs'] = {'choice': choices}
     response = requests.request('POST',
