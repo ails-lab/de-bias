@@ -12,6 +12,8 @@ class SimpleRequest(BaseModel):
     values: list[str]
     use_ner: bool = Field(True, alias="useNER")
     use_llm: bool = Field(True, alias="useLLM")
+    # Overrides LLM_MODEL for this request; unset or empty uses LLM_MODEL
+    llm_model: str | None = Field(None, alias="llmModel")
     reload_prompts: bool = Field(False, alias="reloadPrompts")
 
 
@@ -64,6 +66,8 @@ class RequestParams(BaseModel):
     provenance: bool
     use_ner: bool = Field(True, alias="useNER")
     use_llm: bool = Field(True, alias="useLLM")
+    # Overrides LLM_MODEL for this request; unset or empty uses LLM_MODEL
+    llm_model: str | None = Field(None, alias="llmModel")
 
 
 class DetailedRequestItem(BaseModel):

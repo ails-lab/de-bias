@@ -11,7 +11,8 @@ def llm_filtering(texts: list[str],
                   matches: list[Match],
                   context: dict,
                   language: str = 'en',
-                  reload_prompts: bool = False) -> list[Match]:
+                  reload_prompts: bool = False,
+                  model: str | None = None) -> list[Match]:
     filtered_matches = []
     if reload_prompts:
         llm_settings.LLM_PROMPTS = llm_settings.load_prompts()
@@ -27,7 +28,7 @@ def llm_filtering(texts: list[str],
         messages = [{'role': message['role'], 'content': message['content'].format(**fields)}
                     for message in llm_settings.LLM_PROMPTS[language]]
         choices = [POSITIVE_RESPONSES[language][1], NEGATIVE_RESPONSES[language][1]]
-        response = prompt_llm(messages, choices).strip()
+        response = prompt_llm(messages, choices, model).strip()
         if response.startswith(POSITIVE_RESPONSES[language]):
             filtered_matches.append(match)
         elif response.startswith(NEGATIVE_RESPONSES[language]):

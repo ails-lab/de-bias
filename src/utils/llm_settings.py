@@ -2,9 +2,11 @@ import os
 import json
 
 
-LLM_ENDPOINT = os.getenv('LLM_ENDPOINT').rstrip('/') + '/v1/chat/completions'
+LLM_ENDPOINT = os.getenv('LLM_ENDPOINT').rstrip('/') + '/chat/completions'
 # Optional: vLLM falls back to the model it serves when a request names none
 LLM_MODEL = os.getenv('LLM_MODEL')
+# Optional: sent as a bearer token, the same header the openai client sends for api_key
+LLM_API_KEY = os.getenv('LLM_API_KEY')
 FILTER_AMBIGUOUS = True
 LLM_PROMPTS_FILE = os.path.join(os.getenv('VOCABULARIES_PATH'), 'prompts', 'llm_prompts.json')
 
@@ -16,6 +18,8 @@ BASE_PAYLOAD = {
 BASE_HEADERS = {
     'Content-Type': 'application/json'
 }
+if LLM_API_KEY:
+    BASE_HEADERS['Authorization'] = 'Bearer ' + LLM_API_KEY
 
 POSITIVE_RESPONSES = {
     'en': ('yes', 'Yes'),

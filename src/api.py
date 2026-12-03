@@ -32,7 +32,8 @@ async def simple_request(request: SimpleRequest) -> SimpleResponse:
     reload_prompts = request.reload_prompts
     try:
         filtered_matches = find_terms(
-            docs, language, RequestMode.SIMPLE, use_ner, use_llm, reload_prompts
+            docs, language, RequestMode.SIMPLE, use_ner, use_llm, reload_prompts,
+            llm_model=request.llm_model
         )
     except ValueError as e:
         raise HTTPException(status_code=400, detail=e.args)
@@ -97,7 +98,8 @@ async def detailed_request(request: DetailedRequest) -> DetailedResponse:
     # pprint(flattened_items)
     try:
         filtered_matches = find_terms(
-            [item[0] for item in flattened_items], language, RequestMode.DETAILED, use_ner, use_llm
+            [item[0] for item in flattened_items], language, RequestMode.DETAILED, use_ner, use_llm,
+            llm_model=request.params.llm_model
         )
     except ValueError as e:
         raise HTTPException(status_code=400, detail=e.args)
